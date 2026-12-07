@@ -1,0 +1,36 @@
+#!/bin/sh
+# SatRadioPL
+# Version: 1.2.0
+# Author: jackin
+# Copyright (c) 2026 jackin
+# Developed with assistance from ChatGPT (OpenAI)
+
+cleanup() {
+    trap - EXIT INT TERM
+    pkill -TERM -P $$ 2>/dev/null
+    exit 0
+}
+trap cleanup EXIT INT TERM
+ST="$1"
+case "$ST" in
+  jedynka) PID=2010 ;;
+  dwojka) PID=2020 ;;
+  trojka) PID=2030 ;;
+  pr24) PID=2040 ;;
+  polonia|polonia-ua) PID=2050 ;;
+  jedynka-am) PID=2060 ;;
+  *) exit 1 ;;
+esac
+rm -f /tmp/satradiopl-ps /tmp/satradiopl-rds /tmp/satradiopl-bitrate
+if [ "$ST" = "polonia" ]; then
+  MIX='mix-matrix=<<1.0,0.0>,<1.0,0.0>>'
+elif [ "$ST" = "polonia-ua" ]; then
+  MIX='mix-matrix=<<0.0,1.0>,<0.0,1.0>>'
+else
+  MIX=''
+fi
+if [ -n "$MIX" ]; then
+  dvbsnoop -s sec -b -demux /dev/dvb/adapter0/demux0 "$PID" | /usr/bin/satradiopl-demux.py | gst-launch-1.0 -q fdsrc ! aacparse ! avdec_aac_fixed ! audioconvert "$MIX" ! audio/x-raw,format=S32LE,layout=interleaved,rate=48000,channels=2 ! alsasink sync=false
+else
+  dvbsnoop -s sec -b -demux /dev/dvb/adapter0/demux0 "$PID" | /usr/bin/satradiopl-demux.py | gst-launch-1.0 -q fdsrc ! aacparse ! avdec_aac_fixed ! audioconvert ! audio/x-raw,format=S32LE,layout=interleaved,rate=48000,channels=2 ! alsasink sync=false
+fi
