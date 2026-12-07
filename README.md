@@ -15,7 +15,5 @@ Unofficial Enigma2 plugin for receiving Polish Radio satellite contribution feed
 ## License
 MIT for the original source code; see LICENSE. Third-party dependencies retain their own licenses. Independent project; not affiliated with, endorsed by or sponsored by Polskie Radio S.A.
 
-## Migracja / Migration
-Przed instalacją zamknij starą wtyczkę i usuń poprzedni pakiet poleceniem `opkg remove enigma2-plugin-extensions-polskieradiosat`. Nie uruchamiaj obu wersji równocześnie. / Close and uninstall the old plugin before installing this version.
-
+## Instalacja IPK / IPK installation
 Pakiet IPK: `opkg install /tmp/enigma2-plugin-extensions-satradiopl_1.2.0_all.ipk`, następnie restart GUI. Zależności GStreamer i dvbsnoop muszą być dostępne w obrazie.

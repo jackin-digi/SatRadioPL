@@ -1,4 +1,4 @@
 # 1.2.0
-- Renamed project to SatRadioPL, including executable names and temporary files.
+- Initial public release of SatRadioPL.
 - Added MIT license and independent-project notice.
-- Preserved receiver logic and station identifiers.
+- Satellite radio reception and experimental RDS/UECP support.
